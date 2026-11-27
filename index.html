@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnova | Learn Today. Lead Tomorrow.</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --navy: #101b3b;
+  --purple: #7354df;
+  --gold: #f5c451;
+  --light: #f5f6fc;
+  --text: #26314d;
+}
+
+body {
+  background: var(--light);
+  color: var(--text);
+}
+
+header {
+  background: white;
+  padding: 17px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 15px #0000000c;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--purple);
+}
+
+.btn {
+  background: var(--purple);
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: var(--navy);
+}
+
+.menu {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(110deg, #101b3b, #403080);
+  color: white;
+  padding: 75px 7%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 5vw, 58px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  color: #d8dced;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.hero img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 15px 35px #0005;
+}
+
+.tag {
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.stats {
+  background: white;
+  padding: 30px 7%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.stat h2 {
+  color: var(--purple);
+  font-size: 30px;
+}
+
+.stat p {
+  color: #777;
+  font-size: 14px;
+}
+
+section {
+  padding: 65px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  color: var(--navy);
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.section-title p {
+  color: #777;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.about img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.about h2 {
+  font-size: 32px;
+  color: var(--navy);
+  margin-bottom: 15px;
+}
+
+.about p {
+  line-height: 1.8;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature {
+  background: white;
+  padding: 27px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 20px #00000008;
+}
+
+.feature .emoji {
+  font-size: 40px;
+}
+
+.feature h3 {
+  margin: 13px 0;
+  color: var(--navy);
+}
+
+.feature p {
+  color: #777;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.courses {
+  background: white;
+}
+
+.search-area {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.search-area input {
+  width: 100%;
+  max-width: 480px;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filters button {
+  padding: 10px 18px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  background: white;
+  cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+  background: var(--purple);
+  color: white;
+  border-color: var(--purple);
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.course {
+  background: var(--light);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #00000008;
+  transition: 0.3s;
+}
+
+.course:hover {
+  transform: translateY(-6px);
+}
+
+.course img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.course-content {
+  padding: 20px;
+}
+
+.course-content small {
+  color: var(--purple);
+  font-weight: bold;
+}
+
+.course-content h3 {
+  margin: 10px 0;
+  color: var(--navy);
+}
+
+.course-content p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.course-content button {
+  margin-top: 15px;
+  width: 100%;
+}
+
+.dashboard {
+  background: #eeeaff;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.dash-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.dash-card h3 {
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.dash-card p {
+  color: #777;
+  line-height: 1.7;
+}
+
+.progress {
+  background: #eee;
+  height: 9px;
+  border-radius: 20px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.progress div {
+  background: var(--purple);
+  height: 100%;
+  width: 65%;
+}
+
+.quiz {
+  background: white;
+  border-radius: 18px;
+  padding: 30px;
+  max-width: 650px;
+  margin: auto;
+  box-shadow: 0 5px 25px #0000000c;
+}
+
+.quiz h3 {
+  margin-bottom: 20px;
+  color: var(--navy);
+}
+
+.quiz label {
+  display: block;
+  padding: 13px;
+  background: var(--light);
+  margin: 10px 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.quiz button {
+  margin-top: 15px;
+}
+
+.result {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.contact {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.contact p {
+  color: #ddd;
+  line-height: 1.8;
+}
+
+footer {
+  background: #0a1229;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 14px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 450px;
+  width: 100%;
+}
+
+.modal-box h2 {
+  color: var(--navy);
+  margin-bottom: 15px;
+}
+
+.modal-box p {
+  line-height: 1.7;
+  color: #666;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 23px;
+}
+
+@media(max-width: 800px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    background: white;
+    width: 100%;
+    padding: 25px;
+    flex-direction: column;
+  }
+
+  nav.show {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .hero, .about {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 50px 6%;
+  }
+
+  .hero img {
+    height: 250px;
+  }
+
+  .features, .course-grid, .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    padding: 25px 4%;
+  }
+
+  .stat h2 {
+    font-size: 23px;
+  }
+
+  section {
+    padding: 50px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LEARN<span>OVA</span></div>
+
+  <div class="menu" onclick="toggleMenu()">☰</div>
+
+  <nav id="navigation">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#courses" onclick="closeMenu()">Courses</a>
+    <a href="#dashboard" onclick="closeMenu()">Dashboard</a>
+    <a href="#quiz" onclick="closeMenu()">Quiz</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero" id="home">
+  <div>
+    <div class="tag">WELCOME TO LEARNOVA</div>
+    <h1>Unlock Your <span>Potential.</span></h1>
+    <p>
+      Discover a smarter way to learn. Explore different
+      subjects, develop new skills and take your education
+      to the next level with Learnova.
+    </p>
+    <a href="#courses">
+      <button class="btn">Start Learning →</button>
+    </a>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900"
+  alt="Students learning together">
+</div>
+
+<!-- STATISTICS -->
+<div class="stats">
+  <div class="stat">
+    <h2>6+</h2>
+    <p>Learning Subjects</p>
+  </div>
+  <div class="stat">
+    <h2>24/7</h2>
+    <p>Learning Access</p>
+  </div>
+  <div class="stat">
+    <h2>100%</h2>
+    <p>Learning Opportunities</p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900"
+    alt="Classroom learning">
+
+    <div>
+      <h2>Education That Moves You Forward</h2>
+      <p>
+        Learnova is an educational platform designed to make
+        learning easier, more interesting and accessible.
+      </p>
+      <p>
+        Whether you want to improve your academic knowledge,
+        practise questions or discover new skills, Learnova
+        provides a place to grow.
+      </p>
+      <a href="#features">
+        <button class="btn">Discover More</button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-title">
+    <h2>Why Choose Learnova?</h2>
+    <p>Everything you need to make learning easier.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="emoji">📚</div>
+      <h3>Study Materials</h3>
+      <p>Explore educational notes and useful learning resources.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">🎯</div>
+      <h3>Practice Quizzes</h3>
+      <p>Test your knowledge with interactive questions.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">🏆</div>
+      <h3>Track Progress</h3>
+      <p>Keep track of your learning activities and achievements.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <div class="section-title">
+    <h2>Explore Our Subjects</h2>
+    <p>Choose a subject and start learning.</p>
+  </div>
+
+  <div class="search-area">
+    <input type="text" id="search"
+    placeholder="Search for a subject..."
+    oninput="filterCourses()">
+  </div>
+
+  <div class="filters">
+    <button class="active" onclick="setFilter('all',this)">All</button>
+    <button onclick="setFilter('science',this)">Science</button>
+    <button onclick="setFilter('arts',this)">Arts</button>
+    <button onclick="setFilter('technology',this)">Technology</button>
+  </div>
+
+  <div class="course-grid" id="courseGrid">
+
+    <div class="course" data-category="science">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700"
+      alt="Science">
+      <div class="course-content">
+        <small>SCIENCE</small>
+        <h3>Biology</h3>
+        <p>Explore living organisms, cells, genetics and the environment.</p>
+        <button class="btn" onclick="openCourse('Biology','Explore cells, genetics, ecology, nutrition and living organisms.')">Explore Course</button>
+      </div>
+    </div>
+
+    <div class="course" data-category="science">
+      <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=700"
+      alt="Mathematics">
+      <div class="course-content">
+        <small>SCIENCE</small>
+        <h3>Mathematics</h3>
+        <p>Improve your problem-solving and mathematical skills.</p>
+        <button class="btn" onclick="openCourse('Mathematics','Study algebra, geometry, statistics, probability and calculations.')">Explore Course</button>
+      </div>
+    </div>
+
+    <div class="course" data-category="science">
+      <img src="https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?w=700"
+      alt="Chemistry">
+      <div class="course-content">
+        <small>SCIENCE</small>
+        <h3>Chemistry</h3>
+        <p>Understand atoms, elements, reactions and chemical compounds.</p>
+        <button class="btn" onclick="openCourse('Chemistry','Learn about atoms, bonding, reactions, acids and bases.')">Explore Course</button>
+      </div>
+    </div>
+
+    <div class="course" data-category="science">
+      <img src="https://images.unsplash.com/photo-1635070041409-e63e783ce3c1?w=700"
+      alt="Physics">
+      <div class="course-content">
+        <small>SCIENCE</small>
+        <h3>Physics</h3>
+        <p>Discover energy, motion, electricity, forces and waves.</p>
+        <button class="btn" onclick="openCourse('Physics','Explore motion, forces, energy, electricity and waves.')">Explore Course</button>
+      </div>
+    </div>
+
+    <div class="course" data-category="arts">
+      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700"
+      alt="English">
+      <div class="course-content">
+        <small>ARTS</small>
+        <h3>English Language</h3>
+        <p>Develop your grammar, vocabulary, writing and communication.</p>
+        <button class="btn" onclick="openCourse('English Language','Improve grammar, comprehension, vocabulary and essay writing.')">Explore Course</button>
+      </div>
+    </div>
+
+    <div class="course" data-category="technology">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+      alt="Technology">
+      <div class="course-content">
+        <small>TECHNOLOGY</small>
+        <h3>Computer Studies</h3>
+        <p>Discover computers, digital skills and basic programming.</p>
+        <button class="btn" onclick="openCourse('Computer Studies','Learn computer fundamentals, internet safety and programming.')">Explore Course</button>
+      </div>
+    </div>
+
+  </div>
+  <p id="noResults" style="display:none;text-align:center;margin-top:20px;">No subjects found.</p>
+</section>
+
+<!-- STUDENT DASHBOARD -->
+<section class="dashboard" id="dashboard">
+  <div class="section-title">
+    <h2>Student Dashboard</h2>
+    <p>Your learning activities in one place.</p>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="dash-card">
+      <h3>📖 My Learning</h3>
+      <p>Explore the available subjects and choose what to study.</p>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p id="progressText">0 subjects explored</p>
+    </div>
+
+    <div class="dash-card">
+      <h3>📝 Practice</h3>
+      <p>Improve your knowledge by attempting practice quizzes.</p>
+      <button class="btn" onclick="location.href='#quiz'">Take a Quiz</button>
+    </div>
+
+    <div class="dash-card">
+      <h3>🏅 Achievement</h3>
+      <p id="achievement">Start exploring courses to build your learning record.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="section-title">
+    <h2>Quick Knowledge Test</h2>
+    <p>Let's see what you know!</p>
+  </div>
+
+  <div class="quiz">
+    <h3>Which organelle is responsible for producing energy in a cell?</h3>
+
+    <label><input type="radio" name="answer" value="a"> Nucleus</label>
+    <label><input type="radio" name="answer" value="b"> Mitochondrion</label>
+    <label><input type="radio" name="answer" value="c"> Ribosome</label>
+    <label><input type="radio" name="answer" value="d"> Cell wall</label>
+
+    <button class="btn" onclick="checkAnswer()">Submit Answer</button>
+
+    <div class="result" id="result"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2>Ready to Learn Something New?</h2>
+  <p>
+    Your journey towards knowledge starts here.<br>
+    Learn today. Lead tomorrow.
+  </p>
+  <br>
+  <a href="#courses">
+    <button class="btn" style="background:#f5c451;color:#101b3b">
+      Explore Subjects
+    </button>
+  </a>
+</section>
+
+<footer>
+  <h2>LEARNOVA</h2>
+  <p>Learn Today. Lead Tomorrow.</p>
+  <br>
+  <p>© 2026 Learnova. All Rights Reserved.</p>
+</footer>
+
+<!-- COURSE POPUP -->
+<div class="modal" id="courseModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeCourse()">×</span>
+    <h2 id="courseTitle"></h2>
+    <p id="courseDescription"></p>
+    <br>
+    <button class="btn" onclick="startLearning()">Start Learning</button>
+  </div>
+</div>
+
+<script>
+let selectedFilter = "all";
+let explored = Number(localStorage.getItem("learnovaExplored")) || 0;
+let currentCourse = "";
+
+function toggleMenu() {
+  document.getElementById("navigation").classList.toggle("show");
+}
+
+function closeMenu() {
+  document.getElementById("navigation").classList.remove("show");
+}
+
+function setFilter(category, button) {
+  selectedFilter = category;
+
+  document.querySelectorAll(".filters button").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  filterCourses();
+}
+
+function filterCourses() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const courses = document.querySelectorAll(".course");
+  let visible = 0;
+
+  courses.forEach(course => {
+    const category = course.dataset.category;
+    const title = course.querySelector("h3").textContent.toLowerCase();
+
+    const matchesCategory =
+      selectedFilter === "all" || category === selectedFilter;
+
+    const matchesSearch = title.includes(search);
+
+    if (matchesCategory && matchesSearch) {
+      course.style.display = "block";
+      visible++;
+    } else {
+      course.style.display = "none";
+    }
+  });
+
+  document.getElementById("noResults").style.display =
+    visible === 0 ? "block" : "none";
+}
+
+function openCourse(title, description) {
+  currentCourse = title;
+
+  document.getElementById("courseTitle").textContent = title;
+  document.getElementById("courseDescription").textContent = description;
+  document.getElementById("courseModal").style.display = "flex";
+}
+
+function closeCourse() {
+  document.getElementById("courseModal").style.display = "none";
+}
+
+function startLearning() {
+  if (!currentCourse) return;
+
+  const opened = JSON.parse(
+    localStorage.getItem("learnovaSubjects") || "[]"
+  );
+
+  if (!opened.includes(currentCourse)) {
+    opened.push(currentCourse);
+    localStorage.setItem("learnovaSubjects", JSON.stringify(opened));
+  }
+
+  explored = opened.length;
+  updateDashboard();
+  closeCourse();
+
+  alert("You have started exploring " + currentCourse + "!");
+}
+
+function updateDashboard() {
+  const percentage = Math.min((explored / 6) * 100, 100);
+
+  document.getElementById("progressBar").style.width =
+    percentage + "%";
+
+  document.getElementById("progressText").textContent =
+    explored + " of 6 subjects explored";
+
+  document.getElementById("achievement").textContent =
+    explored >= 6
+      ? "Amazing! You have explored all available subjects."
+      : explored >= 3
+      ? "Great progress! Keep exploring."
+      : "Keep going! Every subject is a new opportunity.";
+}
+
+function checkAnswer() {
+  const answer = document.querySelector('input[name="answer"]:checked');
+  const result = document.getElementById("result");
+
+  if (!answer) {
+    result.textContent = "Please select an answer first.";
+    return;
+  }
+
+  if (answer.value === "b") {
+    result.textContent = "Correct! The mitochondrion produces energy for the cell.";
+    result.style.color = "green";
+  } else {
+    result.textContent = "Not quite! Try again. Remember the mitochondrion.";
+    result.style.color = "red";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  explored = JSON.parse(
+    localStorage.getItem("learnovaSubjects") || "[]"
+  ).length;
+
+  updateDashboard();
+});
+</script>
+
+</body>
+</html>
